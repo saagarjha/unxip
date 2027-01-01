@@ -599,7 +599,7 @@ extension DataReader where S == ErasedSequence<[UInt8]> {
 		}
 		#if os(macOS)
 			let readSize = Int(PIPE_SIZE) * 16
-		#elseif canImport(Glibc)
+		#elseif os(Linux)
 			let pipeSize = fcntl(descriptor, F_GETPIPE_SZ)
 			let readSize = (pipeSize > 0 ? Int(pipeSize) : sysconf(CInt(_SC_PAGESIZE))) * 16
 		#else
